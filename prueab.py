@@ -53,7 +53,26 @@ import scipy as sp
 y=sp.linalg.solve_triangular(L,b, lower=True)
 x=sp.linalg.solve_triangular(U,y)
 z=A@x -b
+print("Debe acercarse a 0")
 print(z)
 
+# Inversa
+(n, m) = np.shape(A)
+X = np.zeros((n, n))
+e=np.zeros(n)
+for i in range(n):
+    e[i]=1.0
+    y=sp.linalg.solve_triangular(L,e, lower=True)
+    X[0:n,i]=sp.linalg.solve_triangular(U,y)
+    e[i]=0
 
+Y=A@X -np.eye(n)
+print("Inversa")
+print(X)
+W=np.linalg.inv(A)
+Error=X-W
+print("Inversa con python")
+print(W)
+print("Error")
+print(Error)
 
